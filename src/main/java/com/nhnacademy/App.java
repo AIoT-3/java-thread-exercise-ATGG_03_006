@@ -27,6 +27,12 @@ public class App
         thread.start();
         // TODO #1 thread가 실행 후 (1-10 count 증가 후 아래 로그가 출력됩니다.)
         // thread.join()을 호출하면 thread가 종료될 때까지 main thread가 대기하게 됩니다.
+        try {
+            thread.join();
+        } catch (InterruptedException e) {
+            log.error("메인 스레드가 대기 중 중단되었습니다.", e);
+            Thread.currentThread().interrupt();
+        }
 
         log.debug("Application exit!");
         log.debug("thread-state:{}", thread.getState());
