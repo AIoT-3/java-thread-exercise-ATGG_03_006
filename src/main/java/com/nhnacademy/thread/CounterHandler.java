@@ -31,18 +31,29 @@ public class CounterHandler implements Runnable  {
      */
     public CounterHandler(long countMaxSize, Object monitor) {
         // TODO #4 countMaxSize가 0 이하이거나 monitor 객체가 null이면 IllegalArgumentException을 발생시킵니다.
-
-
+        if (countMaxSize <= 0 || monitor == null) {
+            throw new IllegalArgumentException();
+        }
         // TODO #5 countMaxSize, count, monitor 변수를 초기화합니다.
-
+        this.countMaxSize = countMaxSize;
+        this.count = 0L;
+        this.monitor = monitor;
     }
 
     @Override
     public void run() {
         // TODO #6 Thread에 의해서 run() 메서드가 호출되면 무한 대기합니다. monitor 객체를 이용해서 구현하세요
         // monitor는 여러 Thread가 동시에 접근할 수 없도록 접근을 제어해야 합니다.
-
-
+        synchronized (monitor) {
+            try {
+                log.debug("thread:{}, state:{}, 대기상태로 진입합니다.", Thread.currentThread().getName(), Thread.currentThread().getState());
+                monitor.wait();
+            } catch (InterruptedException e) {
+                log.error("대기 중 인터럽트 발생", e);
+                Thread.currentThread().interrupt();
+                return;
+            }
+        }
         do {
             try {
                 Thread.sleep(1000);
